@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portafolio profesional de Jesús Gabriel Zeballos Baldiviezo — Ingeniero de Sistemas y Desarrollador Web Full-Stack en Tarija, Bolivia."
+    />
+    <meta name="theme-color" content="#09090B" />
+    <title>Jesús Zeballos — Ingeniero de Sistemas | Full-Stack</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-jz-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+          root.style.colorScheme = theme;
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

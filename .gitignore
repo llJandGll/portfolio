@@ -1,0 +1,19 @@
+# Dependencies & package managers
+node_modules/
+package-lock.json
+
+# Build outputs & TypeScript caches
+dist/
+*.tsbuildinfo
+
+# Local environment files
+.env
+.env.*
+
+# Agent skills, local review artifacts & non-project tooling
+.agents/
+.impeccable/
+skills-lock.json
+
+# Temporary uncropped diploma photo (contains sensitive ID; replace with cropped avatar.webp)
+public/photo/graduación.JPG
