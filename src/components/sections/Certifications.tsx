@@ -10,7 +10,7 @@ export function Certifications() {
     <section
       id="certificaciones"
       aria-labelledby="certificaciones-heading"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+      className="border-b border-[var(--border-subtle)]/70"
     >
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div>

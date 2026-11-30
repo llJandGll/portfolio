@@ -15,5 +15,6 @@ dist/
 .impeccable/
 skills-lock.json
 
-# Temporary uncropped diploma photo (contains sensitive ID; replace with cropped avatar.webp)
-public/photo/graduación.JPG
+# Unused project screenshots containing sensitive emails or license key previews
+public/Proyects/Proyect_1/administracion.webp
+public/Proyects/Proyect_2/keys_screen_2.webp

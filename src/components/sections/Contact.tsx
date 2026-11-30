@@ -63,7 +63,6 @@ export function Contact() {
     <section
       id="contacto"
       aria-labelledby="contacto-heading"
-      className="bg-[var(--bg-canvas)]"
     >
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div>

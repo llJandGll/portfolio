@@ -27,7 +27,7 @@ export function BentoCard({
       ref={cardRef}
       onMouseMove={handlePointerMove}
       className={[
-        'group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]',
+        'group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90',
         'transition-colors duration-200 hover:border-[var(--border-strong)]',
         className,
       ]
