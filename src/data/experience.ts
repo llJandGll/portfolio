@@ -24,11 +24,27 @@ export const experiences: ExperienceItem[] = [
   {
     id: 'multiservices-360-exp',
     role: 'Desarrollador Web Full-Stack',
-    organization: 'MultiServices 360',
+    organization: 'MultiServices 360 · Negocio propio en producción',
     period: '2025 – Presente',
     description:
-      'Diseño e implementación de plataforma administrativa y catálogo digital para la gestión de suscripciones y licencias, aplicando arquitectura hexagonal en NestJS, monorepo con Turborepo y frontend en React + TypeScript.',
-    tags: ['TypeScript', 'React', 'NestJS', 'Prisma DB', 'Turborepo'],
+      'Diseño, desarrollo integral y operación diaria de mi propia plataforma SaaS comercial en producción. Implementada en monorepo con Turborepo, NestJS (Arquitectura Limpia), Prisma ORM y PostgreSQL para gestionar ventas de productos digitales, licencias multi-slot, cuentas matrices y conciliación bancaria de caja en vivo con React 19 y TanStack Query.',
+    tags: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'TanStack Query',
+      'Zustand',
+      'Zod',
+      'Recharts',
+      'Node.js',
+      'NestJS',
+      'PostgreSQL',
+      'Prisma ORM',
+      'JWT',
+      'Arquitectura Limpia',
+      'Turborepo',
+      'GitHub Actions',
+    ],
   },
   {
     id: 'cybercorp-intern',
@@ -37,8 +53,8 @@ export const experiences: ExperienceItem[] = [
     period: 'Jul 2024 – Ago 2024',
     durationNote: '170 hrs',
     description:
-      'Prácticas preprofesionales enfocadas en soporte a sistemas empresariales, diagnóstico técnico, documentación de procesos y apoyo en tareas de desarrollo e infraestructura.',
-    tags: ['Ingeniería de Sistemas', 'Soporte', 'Documentación'],
+      'Prácticas preprofesionales enfocadas en la administración de una base de datos interna y la revisión, ordenamiento y validación de documentos y registros de datos en Google Drive.',
+    tags: ['Bases de Datos', 'Google Drive', 'Gestión de Datos'],
   },
   {
     id: 'freelance-tech-support',
