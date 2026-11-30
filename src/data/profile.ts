@@ -51,7 +51,7 @@ export const profile: ProfileData = {
   summary:
     'Ingeniero de Sistemas enfocado en construir aplicaciones web escalables, seguras y mantenibles con TypeScript, React, NestJS y PostgreSQL, combinando arquitectura limpia/hexagonal y automatización de procesos.',
   availabilityLabel: 'Disponible para proyectos y oportunidades Full-Stack',
-  avatarPath: '/photo/graduación.JPG',
+  avatarPath: '/photo/graduación.webp',
   cvUrl: '/cv/Jesus-Zeballos-CV-2026.pdf',
   cvFileName: 'Jesus-Zeballos-CV-2026.pdf',
   linkedinUrl: 'https://www.linkedin.com/in/jesus-zeballos-3b7484288/',
@@ -83,7 +83,6 @@ export const profile: ProfileData = {
     { id: 'habilidades', label: 'Habilidades', href: '#habilidades' },
     { id: 'proyectos', label: 'Proyectos', href: '#proyectos' },
     { id: 'experiencia', label: 'Experiencia', href: '#experiencia' },
-    { id: 'certificaciones', label: 'Certificaciones', href: '#certificaciones' },
     { id: 'contacto', label: 'Contacto', href: '#contacto' },
   ],
 };

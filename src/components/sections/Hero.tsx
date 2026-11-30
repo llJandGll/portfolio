@@ -3,21 +3,18 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   Camera,
-  Code2,
-  Database,
   Download,
   ExternalLink,
   Github,
-  Layers,
   Linkedin,
   Mail,
   MapPin,
-  Terminal,
-  Workflow,
 } from 'lucide-react';
 import { profile } from '@/data/profile';
+import type { SkillIconKey } from '@/data/skills';
 import { BentoCard } from '@/components/ui/BentoCard';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
+import { SkillIcon } from '@/components/ui/SkillIcon';
 import {
   TypewriterLoop,
   type TypewriterPhrase,
@@ -204,14 +201,14 @@ const ARCHITECTURE_TABS: ArchitectureSnippet[] = [
   },
 ];
 
-const CORE_STACK_TILES = [
-  { name: 'TypeScript', icon: Code2 },
-  { name: 'React', icon: Layers },
-  { name: 'NestJS', icon: Terminal },
-  { name: 'PostgreSQL', icon: Database },
-  { name: 'n8n / APIs', icon: Workflow },
-  { name: 'Docker', icon: Layers },
-] as const;
+const CORE_STACK_TILES: Array<{ name: string; icon: SkillIconKey }> = [
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'React', icon: 'react' },
+  { name: 'NestJS', icon: 'nestjs' },
+  { name: 'PostgreSQL', icon: 'postgresql' },
+  { name: 'n8n / APIs', icon: 'n8n' },
+  { name: 'Docker', icon: 'docker' },
+];
 
 const TONE_CLASSES: Record<
   NonNullable<ArchitectureSnippet['lines'][number]['tokens'][number]['tone']>,
@@ -244,7 +241,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="hero-ambient-glow relative flex min-h-[calc(100svh-4rem)] items-center border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+      className="relative flex min-h-[calc(100svh-4rem)] items-center border-b border-[var(--border-subtle)]/70"
     >
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -259,7 +256,7 @@ export function Hero() {
                       src={profile.avatarPath}
                       alt={`Fotografía profesional de ${profile.fullName}`}
                       onError={() => setAvatarError(true)}
-                      className="h-full w-full origin-[50%_24%] scale-[1.95] object-cover object-[50%_24%]"
+                      className="h-full w-full object-cover object-top"
                     />
                   ) : (
                     <div
@@ -547,15 +544,12 @@ export function Hero() {
                 </div>
 
                 <ul className="mt-3 grid grid-cols-2 gap-2">
-                  {CORE_STACK_TILES.map(({ name, icon: Icon }) => (
+                  {CORE_STACK_TILES.map(({ name, icon }) => (
                     <li
                       key={name}
                       className="flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 px-2.5 py-2 text-xs font-medium text-[var(--text-primary)]"
                     >
-                      <Icon
-                        className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]"
-                        aria-hidden="true"
-                      />
+                      <SkillIcon icon={icon} className="h-4 w-4 shrink-0" />
                       <span>{name}</span>
                     </li>
                   ))}
