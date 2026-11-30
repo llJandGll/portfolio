@@ -7,22 +7,27 @@ export type SkillIconKey =
   | 'typescript'
   | 'react'
   | 'tailwindcss'
-  | 'zustand'
   | 'tanstack'
-  | 'nestjs'
+  | 'zustand'
+  | 'react-hook-form'
+  | 'zod'
+  | 'recharts'
   | 'nodejs'
+  | 'nestjs'
   | 'express'
   | 'postgresql'
   | 'prisma'
+  | 'socketio'
+  | 'jwt'
   | 'architecture'
-  | 'n8n'
   | 'docker'
   | 'turborepo'
-  | 'infisical'
+  | 'n8n'
   | 'resend'
   | 'oauth'
   | 'google-workspace'
-  | 'http-webhooks';
+  | 'http-webhooks'
+  | 'github-actions';
 
 export interface SkillItem {
   name: string;
@@ -47,34 +52,39 @@ export const skillGroups: SkillGroup[] = [
       { name: 'TypeScript', icon: 'typescript' },
       { name: 'React', icon: 'react' },
       { name: 'Tailwind CSS', icon: 'tailwindcss' },
-      { name: 'Zustand', icon: 'zustand' },
       { name: 'TanStack Query', icon: 'tanstack' },
+      { name: 'Zustand', icon: 'zustand' },
+      { name: 'React Hook Form', icon: 'react-hook-form' },
+      { name: 'Zod', icon: 'zod' },
+      { name: 'Recharts', icon: 'recharts' },
     ],
   },
   {
     id: 'backend-db',
     title: 'Backend & Bases de Datos',
     items: [
-      { name: 'NestJS', icon: 'nestjs' },
       { name: 'Node.js', icon: 'nodejs' },
+      { name: 'NestJS', icon: 'nestjs' },
       { name: 'Express', icon: 'express' },
       { name: 'PostgreSQL', icon: 'postgresql' },
       { name: 'Prisma ORM', icon: 'prisma' },
-      { name: 'Arquitectura Hexagonal', icon: 'architecture' },
+      { name: 'Socket.IO', icon: 'socketio' },
+      { name: 'JWT', icon: 'jwt' },
+      { name: 'Arquitectura Limpia', icon: 'architecture' },
     ],
   },
   {
     id: 'tools-automation',
     title: 'Herramientas & Automatización',
     items: [
-      { name: 'n8n', icon: 'n8n' },
       { name: 'Docker', icon: 'docker' },
       { name: 'Turborepo', icon: 'turborepo' },
-      { name: 'Infisical', icon: 'infisical' },
+      { name: 'n8n', icon: 'n8n' },
       { name: 'Resend', icon: 'resend' },
       { name: 'OAuth 2.0', icon: 'oauth' },
       { name: 'Google Workspace APIs', icon: 'google-workspace' },
       { name: 'HTTP / Webhooks', icon: 'http-webhooks' },
+      { name: 'GitHub Actions', icon: 'github-actions' },
     ],
   },
 ];
