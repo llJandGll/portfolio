@@ -1,5 +1,3 @@
-export type ProjectPreviewVariant = 'erp-inventory' | 'saas-admin' | 'n8n-flow';
-
 export interface ProjectScreenshot {
   src: string;
   caption: string;
@@ -20,6 +18,18 @@ export interface ProjectRepoLink {
   url: string;
 }
 
+export interface ProjectWorkflowStep {
+  step: string;
+  name: string;
+  meta: string;
+}
+
+export interface ProjectWorkflowPreview {
+  label: string;
+  status: string;
+  steps: ProjectWorkflowStep[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -27,11 +37,9 @@ export interface ProjectItem {
   badge?: string;
   problemSolved: string;
   techStack: string[];
-  previewVariant: ProjectPreviewVariant;
   demoPosterUrl?: string;
   gallery?: ProjectScreenshot[];
-  demoVideoUrl?: string;
-  demoNotes: string;
+  workflowPreview?: ProjectWorkflowPreview;
   problemDetails: ProjectDetailPoint[];
   architectureDetails: ProjectDetailPoint[];
   layerStack: ProjectLayerStack[];
@@ -39,11 +47,18 @@ export interface ProjectItem {
   featured?: boolean;
 }
 
+export const projectsSection = {
+  title: 'Proyectos',
+  subtitle:
+    'Sistemas enfocados en resolver necesidades operativas reales, mientras sigo desarrollando nuevos módulos y aplicaciones para ampliar este portafolio.',
+} as const;
+
 export const projects: ProjectItem[] = [
   {
     id: 'embutidos-coquito',
     title: 'Embutidos Coquito — Sistema POS y Gestión Comercial (Full-Stack)',
-    subtitle: 'Plataforma web de punto de venta, inventario por lotes y operación en tiempo real',
+    subtitle:
+      'Plataforma web de punto de venta, inventario por lotes y operación en tiempo real',
     problemSolved:
       'Plataforma web full-stack de Punto de Venta (POS), control de inventario y gestión operativa en tiempo real desarrollada para Embutidos Coquito. Digitaliza el flujo completo de ventas en mostrador, control de stock de productos perecederos, arqueo de caja y reportes financieros.',
     techStack: [
@@ -64,7 +79,6 @@ export const projects: ProjectItem[] = [
       'Resend',
       'Docker',
     ],
-    previewVariant: 'erp-inventory',
     demoPosterUrl: '/Proyects/Proyect_1/inicio.webp',
     gallery: [
       {
@@ -80,8 +94,6 @@ export const projects: ProjectItem[] = [
         caption: 'Historial de auditoría de actividades y sesiones',
       },
     ],
-    demoNotes:
-      'Capturas reales del entorno funcional del sistema POS y panel administrativo.',
     problemDetails: [
       {
         title: 'Control real de productos alimenticios y peso variable',
@@ -173,40 +185,44 @@ export const projects: ProjectItem[] = [
       'Turborepo',
       'GitHub Actions',
     ],
-    previewVariant: 'saas-admin',
     demoPosterUrl: '/Proyects/Proyect_2/inicio.webp',
     gallery: [
       {
         src: '/Proyects/Proyect_2/inicio.webp',
-        caption: 'Panel principal con ocupación de slots, facturación QR y ganancia neta real',
+        caption:
+          'Panel principal con ocupación de slots, facturación QR y ganancia neta real',
       },
       {
         src: '/Proyects/Proyect_2/finanzas.webp',
-        caption: 'Control de caja mensual, costos de claves (COGS) y conciliación bancaria en vivo',
+        caption:
+          'Control de caja mensual, costos de claves (COGS) y conciliación bancaria en vivo',
       },
       {
         src: '/Proyects/Proyect_2/keys_screen.webp',
-        caption: 'Administración de planes, ciclos de renovación y licencias compartidas',
+        caption:
+          'Administración de planes, ciclos de renovación y licencias compartidas',
       },
       {
         src: '/Proyects/Proyect_2/login.webp',
-        caption: 'Acceso seguro para personal autorizado con roles y cookies HTTP-only',
+        caption:
+          'Acceso seguro para personal autorizado con roles y cookies HTTP-only',
       },
       {
         src: '/Proyects/Proyect_2/staff.webp',
-        caption: 'Gestión de operadores, permisos y monitoreo de actividad en línea',
+        caption:
+          'Gestión de operadores, permisos y monitoreo de actividad en línea',
       },
     ],
-    demoNotes:
-      'Capturas reales de mi plataforma MultiServices360 en operación.',
     problemDetails: [
       {
-        title: 'Control del ciclo de vida de licencias compartidas y prevención de sobreventa',
+        title:
+          'Control del ciclo de vida de licencias compartidas y prevención de sobreventa',
         description:
           'Administra claves oficiales multi-slot (hasta 3 dispositivos simultáneos por clave) sincronizando accountEndDate en GamingAccount, permitiendo migraciones atómicas de clientes (AssignGamingSlotUseCase, MigratePayersToExistingKeyUseCase) con historial inmutable (GamingDeviceHistory).',
       },
       {
-        title: 'Conciliación bancaria real y resolución de discrepancias de caja',
+        title:
+          'Conciliación bancaria real y resolución de discrepancias de caja',
         description:
           'Gestiona períodos mensuales de caja (CashPeriod) y calcula en tiempo real el saldo proyectado (projectedBankBalance) desde el saldo inicial (startingBalance), sumando ingresos por QR y deduciendo costos de claves en USD (COGS) y gastos por categoría (Expense).',
       },
@@ -270,9 +286,15 @@ export const projects: ProjectItem[] = [
     problemSolved:
       'Elimina tareas administrativas repetitivas entre correo, hojas de cálculo y servicios web, sincronizando información de forma automática, confiable y con trazabilidad ante fallos.',
     techStack: ['n8n', 'Google Workspace APIs', 'OAuth 2.0', 'HTTP / Webhooks'],
-    previewVariant: 'n8n-flow',
-    demoNotes:
-      'Esquema ilustrativo de flujo automatizado. Puedes adjuntar capturas o video de ejecución en /public/media/ cuando desees.',
+    workflowPreview: {
+      label: 'FLUJO AUTOMATIZADO · N8N',
+      status: 'OAuth 2.0 activo',
+      steps: [
+        { step: '01', name: 'Disparador Webhook', meta: 'Petición HTTP' },
+        { step: '02', name: 'Google Workspace', meta: 'OAuth 2.0' },
+        { step: '03', name: 'Sincronización', meta: 'Hojas y correo' },
+      ],
+    },
     problemDetails: [
       {
         title: 'Sincronización automática entre servicios',

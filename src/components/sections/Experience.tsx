@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { Briefcase } from 'lucide-react';
-import { experiences } from '@/data/experience';
+import { experienceSection, experiences } from '@/data';
 import { BentoCard } from '@/components/ui/BentoCard';
 
-export function ExperienceEducation() {
+export function Experience() {
   const timelineRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +53,6 @@ export function ExperienceEducation() {
       }
     };
 
-    // Initialize immediately at resting position without initial jump
     target = computeTarget();
     current = target;
     if (progressBarRef.current) {
@@ -76,18 +75,18 @@ export function ExperienceEducation() {
     <section
       id="experiencia"
       aria-labelledby="experiencia-heading"
-      className="border-b border-[var(--border-subtle)]/70"
+      className="border-b border-line/70"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2
             id="experiencia-heading"
-            className="text-2xl font-bold tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl"
+            className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
           >
-            Experiencia
+            {experienceSection.title}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Trayectoria laboral en desarrollo de software y soporte técnico en orden cronológico inverso.
+          <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            {experienceSection.subtitle}
           </p>
         </div>
 
@@ -95,7 +94,7 @@ export function ExperienceEducation() {
           {/* Base central vertical track */}
           <div
             aria-hidden="true"
-            className="absolute bottom-0 left-4 top-0 w-[2px] rounded-full bg-[var(--border-subtle)] md:left-1/2 md:-translate-x-1/2"
+            className="absolute bottom-0 left-4 top-0 w-0.5 -translate-x-1/2 rounded-full bg-line md:left-1/2"
           />
 
           {/* Smoothly interpolated scroll-painted progress line */}
@@ -103,7 +102,7 @@ export function ExperienceEducation() {
             ref={progressBarRef}
             aria-hidden="true"
             style={{ transform: 'scaleY(0)' }}
-            className="absolute bottom-0 left-4 top-0 w-[2px] origin-top rounded-full bg-gradient-to-b from-blue-500 via-emerald-500 to-blue-500 will-change-transform md:left-1/2 md:-translate-x-1/2"
+            className="absolute bottom-0 left-4 top-0 w-0.5 -translate-x-1/2 origin-top rounded-full bg-linear-to-b from-blue-500 via-emerald-500 to-blue-500 will-change-transform md:left-1/2"
           />
 
           <ol className="space-y-8 md:space-y-10">
@@ -118,7 +117,7 @@ export function ExperienceEducation() {
                   {/* Central timeline node */}
                   <span
                     aria-hidden="true"
-                    className="absolute left-[9px] top-6 z-20 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[var(--accent)] bg-[var(--bg-canvas)] md:left-1/2 md:-translate-x-1/2"
+                    className="absolute left-4 top-6 z-20 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent bg-canvas md:left-1/2"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                   </span>
@@ -131,26 +130,26 @@ export function ExperienceEducation() {
                     }
                   >
                     <BentoCard className="p-5 sm:p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-                        <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+                        <span className="inline-flex items-center gap-2 text-xs font-medium text-ink-secondary">
                           <Briefcase
-                            className="h-3.5 w-3.5 text-[var(--accent)]"
+                            className="h-3.5 w-3.5 text-accent"
                             aria-hidden="true"
                           />
                           <span>{exp.organization}</span>
                         </span>
 
-                        <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 px-2.5 py-0.5 font-mono text-[11px] tabular-nums text-[var(--text-secondary)]">
+                        <span className="rounded-md border border-line bg-subtle/70 px-2.5 py-0.5 font-mono text-[11px] tabular-nums text-ink-secondary">
                           {exp.period}
                           {exp.durationNote ? ` · ${exp.durationNote}` : ''}
                         </span>
                       </div>
 
-                      <h3 className="mt-4 text-base font-semibold text-[var(--text-primary)] sm:text-lg">
+                      <h3 className="mt-4 text-base font-semibold text-ink sm:text-lg">
                         {exp.role}
                       </h3>
 
-                      <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                      <p className="mt-2 text-xs leading-relaxed text-ink-secondary sm:text-sm">
                         {exp.description}
                       </p>
 
@@ -158,7 +157,7 @@ export function ExperienceEducation() {
                         {exp.tags.map((tag) => (
                           <li
                             key={tag}
-                            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]"
+                            className="rounded-md border border-line bg-subtle/70 px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
                           >
                             {tag}
                           </li>

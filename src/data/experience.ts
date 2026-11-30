@@ -8,14 +8,11 @@ export interface ExperienceItem {
   tags: string[];
 }
 
-export interface EducationItem {
-  id: string;
-  degree: string;
-  institution: string;
-  period: string;
-  details?: string;
-  status?: 'completed' | 'in-progress';
-}
+export const experienceSection = {
+  title: 'Experiencia',
+  subtitle:
+    'Trayectoria laboral en desarrollo de software y soporte técnico en orden cronológico inverso.',
+} as const;
 
 /**
  * Reverse chronological order.
@@ -64,36 +61,5 @@ export const experiences: ExperienceItem[] = [
     description:
       'Mantenimiento preventivo y correctivo de equipos de cómputo, diagnóstico de hardware/software y configuración básica de redes locales.',
     tags: ['Redes', 'Hardware', 'Diagnóstico'],
-  },
-];
-
-/**
- * Reverse chronological order (excluding secondary school).
- */
-export const education: EducationItem[] = [
-  {
-    id: 'upds-systems-eng',
-    degree: 'Licenciatura en Ingeniería de Sistemas (Título Profesional)',
-    institution: 'Universidad Privada Domingo Savio (UPDS)',
-    period: '2018 – 2026',
-    details:
-      'Formación integral en ingeniería de software, arquitectura de sistemas, bases de datos y gestión de proyectos tecnológicos.',
-    status: 'completed',
-  },
-  {
-    id: 'itds-pc-networks',
-    degree: 'Capacitación Técnica en Mantenimiento y Reparación de PC y Redes',
-    institution: 'Instituto Técnico Domingo Savio (ITDS)',
-    period: '2023 – 2024',
-    details: 'Programa práctico intensivo de 747 horas académicas.',
-    status: 'completed',
-  },
-  {
-    id: 'electronics-course',
-    degree: 'Curso Técnico de Electrónica',
-    institution: 'Formación Técnica Continua',
-    period: '2026 – En curso',
-    details: 'Fundamentos de circuitos, medición y diagnóstico electrónico.',
-    status: 'in-progress',
   },
 ];

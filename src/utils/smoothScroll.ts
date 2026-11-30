@@ -1,3 +1,5 @@
+import type { MouseEvent } from 'react';
+
 /**
  * Smoothly scrolls to a section by hash (e.g. "#proyectos") with a controlled
  * cubic easing curve, accounting for the sticky 64px navbar height.
@@ -40,4 +42,18 @@ export function smoothScrollToId(hash: string, durationMs = 560) {
 
   window.history.replaceState(null, '', `#${id}`);
   window.requestAnimationFrame(step);
+}
+
+/**
+ * Prevents default jump navigation for local hash links and delegates to smoothScrollToId.
+ */
+export function handleAnchorScroll(
+  event: MouseEvent<HTMLAnchorElement>,
+  href: string,
+  onNavigate?: () => void
+) {
+  if (!href.startsWith('#')) return;
+  event.preventDefault();
+  onNavigate?.();
+  smoothScrollToId(href, 560);
 }

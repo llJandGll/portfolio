@@ -95,7 +95,7 @@ export function TypewriterLoop({
   return (
     <span className={className} aria-hidden="true">
       <span>{displayedText}</span>
-      <span className="typewriter-cursor ml-1 inline-block h-[0.82em] w-[3px] translate-y-[0.06em] rounded-sm bg-[var(--accent)] align-baseline" />
+      <span className="typewriter-cursor ml-1 inline-block h-[0.82em] w-0.75 translate-y-[0.06em] rounded-sm bg-accent align-baseline" />
     </span>
   );
 }

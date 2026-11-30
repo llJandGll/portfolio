@@ -40,9 +40,14 @@ export interface SkillGroup {
   items: SkillItem[];
 }
 
+export const skillsSection = {
+  title: 'Habilidades',
+  subtitle:
+    'Tecnologías y herramientas con las que construyo y automatizo aplicaciones en producción.',
+} as const;
+
 /**
- * Grouped technical skills with 1:1 coherence against projects.ts.
- * Zero subjective ratings, percentages, or IDE entries.
+ * Grouped technical skills aligned 1:1 with projects.ts.
  */
 export const skillGroups: SkillGroup[] = [
   {

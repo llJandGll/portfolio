@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import type { EmailParts } from '@/data/profile';
+import type { EmailParts } from '@/data';
 
 interface CopyEmailButtonProps {
   emailParts: EmailParts;
@@ -67,9 +67,9 @@ export function CopyEmailButton({
       onClick={handleCopy}
       aria-live="polite"
       className={[
-        'inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--text-primary)]',
-        'transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]',
-        'active:scale-[0.98] touch-manipulation cursor-pointer',
+        'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink',
+        'transition-colors duration-150 hover:border-line-strong hover:bg-subtle',
+        'active:scale-[0.98] touch-manipulation',
         className,
       ]
         .filter(Boolean)
@@ -82,7 +82,7 @@ export function CopyEmailButton({
         </>
       ) : (
         <>
-          <Copy className="h-4 w-4 text-[var(--text-secondary)]" aria-hidden="true" />
+          <Copy className="h-4 w-4 text-ink-secondary" aria-hidden="true" />
           <span>{label}</span>
         </>
       )}

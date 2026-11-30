@@ -1,11 +1,11 @@
-import { profile } from '@/data/profile';
+import { profile } from '@/data';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--border-subtle)]/70">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-8 text-xs text-[var(--text-secondary)] sm:flex-row sm:items-center sm:px-6 lg:px-8">
+    <footer className="border-t border-line/70">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-8 text-xs text-ink-secondary sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <p className="font-mono">
           © {currentYear} {profile.fullName} · {profile.location}
         </p>
@@ -14,7 +14,7 @@ export function Footer() {
             href={profile.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors duration-150 hover:text-[var(--text-primary)]"
+            className="transition-colors duration-150 hover:text-ink"
           >
             LinkedIn
           </a>
@@ -23,7 +23,7 @@ export function Footer() {
               href={profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors duration-150 hover:text-[var(--text-primary)]"
+              className="transition-colors duration-150 hover:text-ink"
             >
               GitHub
             </a>
@@ -31,7 +31,7 @@ export function Footer() {
           <a
             href={profile.cvUrl}
             download={profile.cvFileName}
-            className="transition-colors duration-150 hover:text-[var(--text-primary)]"
+            className="transition-colors duration-150 hover:text-ink"
           >
             Descargar CV
           </a>
