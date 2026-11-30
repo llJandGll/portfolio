@@ -16,9 +16,9 @@ export function ProjectPreviewFrame({
       <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
         <img
           src={posterUrl}
-          alt={`Vista previa de ${title}`}
+          alt={`Captura de pantalla de ${title}`}
           loading="lazy"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
         />
       </div>
     );
@@ -27,7 +27,7 @@ export function ProjectPreviewFrame({
   if (variant === 'saas-admin') {
     return (
       <div
-        aria-label="Vista previa ilustrativa de MultiServices 360"
+        aria-label="Vista previa ilustrativa de MultiServices360"
         className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
       >
         <div className="flex h-full flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
@@ -39,7 +39,7 @@ export function ProjectPreviewFrame({
               </span>
             </div>
             <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
-              API Hexagonal
+              API Limpia
             </span>
           </div>
 
@@ -98,7 +98,7 @@ export function ProjectPreviewFrame({
   if (variant === 'erp-inventory') {
     return (
       <div
-        aria-label="Vista previa ilustrativa de Sistema de Gestión Empresarial"
+        aria-label="Vista previa ilustrativa de Sistema de Gestión Comercial"
         className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5"
       >
         <div className="flex h-full flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
