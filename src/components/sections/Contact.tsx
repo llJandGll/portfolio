@@ -1,66 +1,28 @@
-import { useState, type FormEvent } from 'react';
 import {
   CheckCircle2,
   Download,
   ExternalLink,
   Github,
+  Loader2,
   MapPin,
   Send,
 } from 'lucide-react';
+import { CONTACT_LIMITS } from '@shared/contact';
 import { profile } from '@/data';
 import { BentoCard } from '@/components/ui/BentoCard';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
-
-interface FormState {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
-const INITIAL_FORM: FormState = {
-  name: '',
-  email: '',
-  subject: '',
-  message: '',
-};
+import { useContactForm } from '@/hooks/useContactForm';
 
 export function Contact() {
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [submittedName, setSubmittedName] = useState<string | null>(null);
+  const {
+    form,
+    isSubmitting,
+    errorMsg,
+    submittedName,
+    updateField,
+    handleSubmit,
+  } = useContactForm();
   const { contact } = profile;
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const trimmedName = form.name.trim();
-    const trimmedEmail = form.email.trim();
-    const trimmedMessage = form.message.trim();
-
-    if (trimmedName.length < 2) {
-      setErrorMsg(
-        'Por favor ingresa tu nombre completo para poder responderte.'
-      );
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setErrorMsg('Por favor ingresa un correo electrónico válido.');
-      return;
-    }
-
-    if (trimmedMessage.length < 10) {
-      setErrorMsg(
-        'Cuéntame brevemente en qué proyecto o vacante podemos colaborar (mínimo 10 caracteres).'
-      );
-      return;
-    }
-
-    setErrorMsg(null);
-    setSubmittedName(trimmedName);
-    setForm(INITIAL_FORM);
-  };
 
   return (
     <section id="contacto" aria-labelledby="contacto-heading">
@@ -139,7 +101,12 @@ export function Contact() {
           </BentoCard>
 
           <BentoCard interactive={false} className="p-6 lg:col-span-7">
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              aria-busy={isSubmitting}
+              className="space-y-4"
+            >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -154,13 +121,12 @@ export function Contact() {
                     type="text"
                     autoComplete="name"
                     required
+                    disabled={isSubmitting}
+                    maxLength={CONTACT_LIMITS.nameMax}
                     value={form.name}
-                    onChange={(e) => {
-                      setForm((prev) => ({ ...prev, name: e.target.value }));
-                      if (submittedName) setSubmittedName(null);
-                    }}
+                    onChange={(e) => updateField('name', e.target.value)}
                     placeholder="Tu nombre"
-                    className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-line-strong"
+                    className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-line-strong disabled:opacity-60"
                   />
                 </div>
 
@@ -177,13 +143,12 @@ export function Contact() {
                     type="email"
                     autoComplete="email"
                     required
+                    disabled={isSubmitting}
+                    maxLength={CONTACT_LIMITS.emailMax}
                     value={form.email}
-                    onChange={(e) => {
-                      setForm((prev) => ({ ...prev, email: e.target.value }));
-                      if (submittedName) setSubmittedName(null);
-                    }}
+                    onChange={(e) => updateField('email', e.target.value)}
                     placeholder="tu@correo.com"
-                    className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-line-strong"
+                    className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-line-strong disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -199,13 +164,12 @@ export function Contact() {
                   id="contact-subject"
                   name="subject"
                   type="text"
+                  disabled={isSubmitting}
+                  maxLength={CONTACT_LIMITS.subjectMax}
                   value={form.subject}
-                  onChange={(e) => {
-                    setForm((prev) => ({ ...prev, subject: e.target.value }));
-                    if (submittedName) setSubmittedName(null);
-                  }}
+                  onChange={(e) => updateField('subject', e.target.value)}
                   placeholder="Ej. Entrevista Desarrollador Full-Stack"
-                  className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-line-strong"
+                  className="mt-1.5 w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-line-strong disabled:opacity-60"
                 />
               </div>
 
@@ -221,13 +185,12 @@ export function Contact() {
                   name="message"
                   rows={4}
                   required
+                  disabled={isSubmitting}
+                  maxLength={CONTACT_LIMITS.messageMax}
                   value={form.message}
-                  onChange={(e) => {
-                    setForm((prev) => ({ ...prev, message: e.target.value }));
-                    if (submittedName) setSubmittedName(null);
-                  }}
+                  onChange={(e) => updateField('message', e.target.value)}
                   placeholder="Cuéntame sobre el puesto, proyecto o consulta..."
-                  className="mt-1.5 w-full resize-y rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-line-strong"
+                  className="mt-1.5 w-full resize-y rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-line-strong disabled:opacity-60"
                 />
               </div>
 
@@ -250,8 +213,8 @@ export function Contact() {
                     aria-hidden="true"
                   />
                   <p className="leading-relaxed">
-                    ¡Mensaje recibido, {submittedName}! Gracias por escribirme. Te
-                    responderé a la brevedad.
+                    ¡Mensaje enviado, {submittedName}! Gracias por escribirme.
+                    Te responderé a la brevedad.
                   </p>
                 </div>
               )}
@@ -263,10 +226,23 @@ export function Contact() {
 
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-canvas transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
+                  disabled={isSubmitting}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-canvas transition-opacity duration-150 hover:opacity-90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Enviar mensaje</span>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2
+                        className="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                      />
+                      <span>Enviando...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>Enviar mensaje</span>
+                    </>
+                  )}
                 </button>
               </div>
             </form>

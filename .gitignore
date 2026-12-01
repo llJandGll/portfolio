@@ -6,9 +6,26 @@ package-lock.json
 dist/
 *.tsbuildinfo
 
-# Local environment files
+# Local environment & secret-manager files
 .env
 .env.*
+!.env.example
+.infisical.json
+.infisical/
+
+# Netlify local CLI & function build caches
+.netlify/
+
+# Private keys & certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
 
 # Agent skills, local review artifacts & non-project tooling
 .agents/
