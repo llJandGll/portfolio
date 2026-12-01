@@ -77,10 +77,10 @@ export const profile: ProfileData = {
     'Ingeniero de Sistemas enfocado en construir aplicaciones web con TypeScript, React, NestJS y PostgreSQL, combinando arquitectura limpia y automatización de procesos.',
   availabilityLabel: 'Disponible',
   avatarPath: '/photo/graduación.webp',
-  cvUrl: '/cv/Jesus-Zeballos-CV-2026.pdf',
-  cvFileName: 'Jesus-Zeballos-CV-2026.pdf',
+  cvUrl: '/cv/CV_Jesus_Zeballos.pdf',
+  cvFileName: 'CV_Jesus_Zeballos.pdf',
   linkedinUrl: 'https://www.linkedin.com/in/jesus-zeballos-3b7484288/',
-  githubUrl: 'https://github.com/jesus-zeballos',
+  githubUrl: 'https://github.com/llJandGll',
   emailParts: {
     user: 'jesus.zeballos',
     domain: 'gmail',
